@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TubeSave - YouTube Downloader Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">YouTube format finder</p>
+          <h1 id="page-title">Download options, clearly grouped.</h1>
+          <p class="intro">
+            Paste a YouTube video URL to inspect available video, audio, and
+            video-only formats powered by yt-dlp.
+          </p>
+        </div>
+
+        <form class="search-panel" id="lookup-form">
+          <label for="video-url">YouTube video URL</label>
+          <div class="input-row">
+            <input
+              id="video-url"
+              name="url"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              autocomplete="off"
+              required
+            />
+            <button class="primary-button" type="submit">
+              <span class="button-label">Fetch formats</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="form-hint">
+            Supports regular YouTube, Shorts, embed, and youtu.be links.
+          </p>
+        </form>
+      </section>
+
+      <section class="status-card hidden" id="message" role="status"></section>
+
+      <section class="result-layout hidden" id="results">
+        <article class="video-card">
+          <img id="thumbnail" src="" alt="" />
+          <div class="video-meta">
+            <p class="meta-label">Selected video</p>
+            <h2 id="video-title"></h2>
+            <div class="meta-row">
+              <span id="duration"></span>
+              <span id="format-count"></span>
+            </div>
+          </div>
+        </article>
+
+        <section class="formats-panel" aria-labelledby="formats-title">
+          <div class="formats-header">
+            <div>
+              <p class="meta-label">Available qualities</p>
+              <h2 id="formats-title">Choose a format</h2>
+            </div>
+            <div class="quality-pills" id="quality-pills" aria-label="Common quality labels"></div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Format type filters">
+            <button class="tab active" type="button" data-filter="all">All</button>
+            <button class="tab" type="button" data-filter="video_with_audio">Video + Audio</button>
+            <button class="tab" type="button" data-filter="video_only">Video only</button>
+            <button class="tab" type="button" data-filter="audio_only">Audio only</button>
+          </div>
+
+          <div class="format-table" id="format-list"></div>
+        </section>
+      </section>
+
+      <p class="disclaimer">
+        Disclaimer: only download videos you own or have permission to use.
+      </p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
